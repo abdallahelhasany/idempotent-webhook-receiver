@@ -6,6 +6,29 @@
 //    /tmp is per-instance and ephemeral, so demo data resets)
 //  - the bootstrap cache and compiled views are written to /tmp
 
+// Serverless defaults, applied only when the variable is not already set,
+// so the app boots the same way for CLI deploys, git deploys and the dashboard.
+foreach ([
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'LOG_CHANNEL' => 'stderr',
+    'SESSION_DRIVER' => 'cookie',
+    'SESSION_SECURE_COOKIE' => 'true',
+    'CACHE_STORE' => 'array',
+    'QUEUE_CONNECTION' => 'sync',
+    'APP_MAINTENANCE_DRIVER' => 'file',
+    'DB_CONNECTION' => 'sqlite',
+    'DB_DATABASE' => '/tmp/database.sqlite',
+    'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
+    'MAIL_MAILER' => 'log',
+] as $k => $v) {
+    if (getenv($k) === false && !isset($_SERVER[$k]) && !isset($_ENV[$k])) {
+        putenv("$k=$v");
+        $_ENV[$k] = $v;
+        $_SERVER[$k] = $v;
+    }
+}
+
 require __DIR__ . '/../vendor/autoload.php';
 
 // Vercel sits behind a proxy; mark the request as HTTPS so Laravel

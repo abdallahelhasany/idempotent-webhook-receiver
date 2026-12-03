@@ -89,8 +89,18 @@ tbody tr:last-child td{border-bottom:0}
  .card{padding:18px}
  .stat{padding:14px}
  .filters>*{flex:1 1 100%}
- table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .btn{min-height:42px}
  input,select,textarea{font-size:16px}
  pre,.code{overflow-x:auto;max-width:100%}
+}
+
+@media (max-width:640px){
+ html{scrollbar-width:none}
+ table.stackable,table.stackable tbody,table.stackable tr,table.stackable td{display:block;width:100%;min-width:0!important}
+ table.stackable thead{display:none}
+ table.stackable tr{padding:8px 0;border-bottom:1px solid #E3DDD0}
+ table.stackable td{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;padding:5px 14px;word-break:break-word}
+ table.stackable td::before{content:attr(data-label);color:#5C6B78;font-size:12px;text-align:left;flex:none;max-width:45%}
+ table.stackable td[colspan]::before{display:none}
+ table.stackable td[colspan]{justify-content:center}
 }
