@@ -21,6 +21,10 @@ foreach ([
     'DB_DATABASE' => '/tmp/database.sqlite',
     'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
     'MAIL_MAILER' => 'log',
+    // Demo-only signing secrets so the seeded webhook traffic is accepted on a fresh instance.
+    'WEBHOOK_PAYMENTS_SECRET' => 'demo_payments_secret_change_me',
+    'WEBHOOK_SHIPPING_SECRET' => 'demo_shipping_secret_change_me',
+    'WEBHOOK_SANDBOX_SECRET' => 'demo_sandbox_secret_change_me',
 ] as $k => $v) {
     if (getenv($k) === false && !isset($_SERVER[$k]) && !isset($_ENV[$k])) {
         putenv("$k=$v");
