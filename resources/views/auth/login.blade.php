@@ -18,5 +18,9 @@
         </label>
         <button type="submit" class="btn btn-primary">Sign in</button>
     </form>
+    <div class="demo-note" style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">
+        <p class="meta" style="margin:0"><strong style="font-weight:500;color:var(--text)">Demo accounts</strong> (password: <code>password</code>)</p>
+        <p class="meta" style="margin:4px 0 0"><code>admin@example.com</code> &middot; admin, can replay events<br><code>viewer@example.com</code> &middot; viewer, read only</p>
+    </div>
 </div>
 @endsection
